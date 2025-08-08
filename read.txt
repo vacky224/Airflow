@@ -1,0 +1,22 @@
+   airflow dags trigger -e 2025-08-07T23:02:00+00:00 taxi_fare_prediction
+    cat /opt/mapr/airflow/airflow-2.9.3/airflow.cfg | grep -i dags_folder
+    cat /opt/mapr/airflow/airflow-2.9.3/conf/airflow.cfg | grep -i dags_folder
+    pwd
+    python3.9 /opt/mapr/airflow/airflow-2.9.3/dags/taxi_fare_prediction_dag.py
+    python3 /opt/mapr/airflow/airflow-2.9.3/dags/taxi_fare_prediction_dag.py
+    airflow dags list-import-errors
+    airflow dags trigger -e 2025-08-07T23:29:00+00:00 taxi_fare_prediction
+    airflow task logs taxi_fare_prediction run_fare_prediction 2025-08-07T23:29:00+00:00
+    airflow dags trigger -e 2025-08-07T23:32:00+00:00 taxi_fare_prediction
+    airflow task logs taxi_fare_prediction run_fare_prediction 2025-08-07T23:29:00+00:00
+    airflow tasks logs taxi_fare_prediction run_fare_prediction 2025-08-07T23:32:00+00:00
+    airflow tasks log taxi_fare_prediction run_fare_prediction 2025-08-07T23:32:00+00:00
+    airflow dags list-import-errors
+    airflow dags list
+    ls
+    vi taxi_fare_prediction_dag.py
+    airflow dags trigger -e 2025-08-07T23:32:00+00:00 taxi_fare_prediction
+    yarn application -list
+    airflow dags state taxi_fare_prediction 2025-08-07T23:32:00+00:00
+/opt/mapr/spark/spark-3.5.2/bin/spark-submit --master yarn --num-executors 2 --executor-memory 2g /home/mapr/spark/predict_fare.py
+ cp /opt/mapr/airflow/airflow-2.9.3/dags/taxi_fare_prediction_dag.py .
